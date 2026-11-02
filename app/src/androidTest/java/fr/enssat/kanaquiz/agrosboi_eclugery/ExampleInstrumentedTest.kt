@@ -1,4 +1,4 @@
-package fr.enssat.kanaquiz.agrosboi_emclugery
+package fr.enssat.kanaquiz.agrosboi_eclugery
 
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.ext.junit.runners.AndroidJUnit4

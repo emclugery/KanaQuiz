@@ -1,4 +1,4 @@
-package fr.enssat.kanaquiz.agrosboi_emclugery.ui.theme
+package fr.enssat.kanaquiz.agrosboi_eclugery.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

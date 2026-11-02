@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "fr.enssat.kanaquiz.agrosboi_emclugery"
+    namespace = "fr.enssat.kanaquiz.agrosboi_eclugery"
     compileSdk {
         version = release(37)
     }

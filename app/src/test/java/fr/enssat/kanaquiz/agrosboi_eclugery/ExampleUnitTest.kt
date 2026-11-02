@@ -1,4 +1,4 @@
-package fr.enssat.kanaquiz.agrosboi_emclugery
+package fr.enssat.kanaquiz.agrosboi_eclugery
 
 import org.junit.Test
 
