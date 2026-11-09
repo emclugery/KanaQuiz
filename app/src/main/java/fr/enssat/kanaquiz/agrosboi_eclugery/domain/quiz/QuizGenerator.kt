@@ -29,6 +29,7 @@ object QuizGenerator {
         return usable.shuffled().take(size).map { entry ->
             val good = answer(entry, type)!!
             val distractors = usable
+                .filter { prompt(it, type) != prompt(entry, type) }   // ← nouvelle ligne
                 .mapNotNull { answer(it, type) }
                 .filter { it != good }
                 .distinct()
