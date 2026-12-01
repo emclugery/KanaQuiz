@@ -30,7 +30,7 @@ import fr.enssat.kanaquiz.agrosboi_eclugery.domain.quiz.kanaPool
 import fr.enssat.kanaquiz.agrosboi_eclugery.domain.quiz.kanjiPool
 import fr.enssat.kanaquiz.agrosboi_eclugery.utils.TtsManager
 
-enum class Dest { HOME, LEARN, SETUP, QUIZ, PROGRESS, BATTLE_SETUP, BATTLE }
+enum class Dest { HOME, LEARN, SETUP, QUIZ, PROGRESS, BATTLE_SETUP, BATTLE, REMOTE_BATTLE }
 
 @Composable
 fun AppScreen(modifier: Modifier = Modifier) {
@@ -43,6 +43,7 @@ fun AppScreen(modifier: Modifier = Modifier) {
     val quizVm: QuizViewModel = viewModel()
     val homeVm: HomeViewModel = viewModel()
     val battleVm: BattleViewModel = viewModel()
+    val remoteVm: RemoteBattleViewModel = viewModel()
     val grade by homeVm.grade.collectAsState()
     val progression by homeVm.progression.collectAsState()
 
@@ -57,6 +58,7 @@ fun AppScreen(modifier: Modifier = Modifier) {
     BackHandler(enabled = dest != Dest.HOME) {
         if (dest == Dest.QUIZ) quizVm.reset()
         if (dest == Dest.BATTLE) battleVm.reset()
+        if (dest == Dest.REMOTE_BATTLE) remoteVm.leaveRoom()
         dest = Dest.HOME
     }
 
@@ -87,6 +89,8 @@ fun AppScreen(modifier: Modifier = Modifier) {
         CharacterType.KANJI -> kanjiPool(kanjis, maxGrade = cfg.grade)
     }
 
+    remoteVm.setPool { g -> kanjiPool(kanjis, maxGrade = g) }
+
     Box(modifier.fillMaxSize()) {
         when (dest) {
             Dest.HOME -> HomeScreen(
@@ -95,6 +99,7 @@ fun AppScreen(modifier: Modifier = Modifier) {
                 onLearn = { dest = Dest.LEARN },
                 onQuiz = { dest = Dest.SETUP },
                 onBattle = { dest = Dest.BATTLE_SETUP },
+                onRemoteBattle = { dest = Dest.REMOTE_BATTLE },
             )
 
             Dest.LEARN -> LearnScreen(repository, tts)
@@ -133,6 +138,12 @@ fun AppScreen(modifier: Modifier = Modifier) {
                 vm = battleVm,
                 onSpeak = { text -> tts.speak(text) },
                 onFinish = { battleVm.reset(); dest = Dest.HOME },
+            )
+
+            Dest.REMOTE_BATTLE -> RemoteBattleScreen(
+                vm = remoteVm,
+                maxKanjiGrade = maxGrade,
+                onExit = { dest = Dest.HOME },
             )
         }
     }

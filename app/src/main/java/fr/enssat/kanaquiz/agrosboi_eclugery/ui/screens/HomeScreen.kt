@@ -23,6 +23,7 @@ fun HomeScreen(
     onLearn: () -> Unit,
     onQuiz: () -> Unit,
     onBattle: () -> Unit,
+    onRemoteBattle: () -> Unit,
 ) {
     Column(
         Modifier.fillMaxSize().padding(24.dp),
@@ -44,6 +45,7 @@ fun HomeScreen(
 
         Button(onClick = onQuiz, modifier = Modifier.fillMaxWidth()) { Text("Faire un quiz") }
         Button(onClick = onBattle, modifier = Modifier.fillMaxWidth()) { Text("Mode battle (2 joueurs)") }
+        Button(onClick = onRemoteBattle, modifier = Modifier.fillMaxWidth()) { Text("Battle en ligne") }
         OutlinedButton(onClick = onLearn, modifier = Modifier.fillMaxWidth()) { Text("Apprendre les caractères") }
     }
 }
