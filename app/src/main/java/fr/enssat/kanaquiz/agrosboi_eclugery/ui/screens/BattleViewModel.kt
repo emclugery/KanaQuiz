@@ -20,8 +20,8 @@ class BattleViewModel : ViewModel() {
 
     var config by mutableStateOf<QuizConfig?>(null); private set
     var questions by mutableStateOf<List<Question>>(emptyList()); private set
-    var top by mutableStateOf(PlayerState()); private set      // joueur du haut (écran pivoté)
-    var bottom by mutableStateOf(PlayerState()); private set   // joueur du bas
+    var top by mutableStateOf(PlayerState()); private set      //joueur du haut
+    var bottom by mutableStateOf(PlayerState()); private set  //joueur du bas
 
     val finished: Boolean
         get() = questions.isNotEmpty() &&

@@ -30,7 +30,6 @@ fun ProgressChart(points: List<Double>, modifier: Modifier = Modifier) {
         val w = size.width
         val h = size.height
 
-        // repères à 0, 50 et 100
         listOf(0f, 50f, 100f).forEach { v ->
             val y = h - h * v / 100f
             drawLine(gridColor, Offset(0f, y), Offset(w, y), strokeWidth = 2f)

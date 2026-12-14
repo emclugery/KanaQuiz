@@ -27,13 +27,12 @@ import androidx.compose.ui.unit.dp
 @Composable
 fun QuizScreen(
     vm: QuizViewModel,
-    onSpeak: (String) -> Unit,      // branche ton TtsManager ici
+    onSpeak: (String) -> Unit,
     onFinish: () -> Unit,
 ) {
     val cfg = vm.config ?: return
 
     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        // Barre de résultats : correcte / incorrecte / pas encore répondu
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             vm.answers.forEach { a ->
                 Box(

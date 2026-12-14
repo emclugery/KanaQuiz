@@ -29,7 +29,7 @@ import fr.enssat.kanaquiz.agrosboi_eclugery.domain.quiz.questionTypesFor
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun QuizSetupScreen(
-    maxKanjiGrade: Int,                 // ex. kanjis.maxOf { it.grade ?: 1 }
+    maxKanjiGrade: Int,
     onStart: (QuizConfig) -> Unit,
 ) {
     var charType by remember { mutableStateOf(CharacterType.HIRAGANA) }

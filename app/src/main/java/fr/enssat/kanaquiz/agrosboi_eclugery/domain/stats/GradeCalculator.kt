@@ -6,7 +6,7 @@ object GradeCalculator {
     const val WINDOW = 50
     const val MIN_ANSWERS = 10
 
-    /** results triés du plus ancien au plus récent. Renvoie null si pas assez de données. */
+    //results triés du plus ancien au plus récent
     fun grade(results: List<QuizResult>): Double? {
         val window = results.takeLast(WINDOW)
         if (window.size < MIN_ANSWERS) return null
@@ -21,7 +21,7 @@ object GradeCalculator {
         return 100 * good / total
     }
 
-    /** Un point par quiz : le grade juste après ce quiz (pour le graphique). */
+    //un point par quiz
     fun progression(results: List<QuizResult>): List<Double> {
         val quizEnds = results.indices.filter { i ->
             i == results.lastIndex || results[i + 1].quizId != results[i].quizId

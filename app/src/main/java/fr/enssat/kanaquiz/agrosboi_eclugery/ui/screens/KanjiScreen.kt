@@ -30,8 +30,7 @@ fun KanjiScreen(
     if (kanjis == null) {
 
         Text(
-            "Impossible de charger les kanji : " +
-                    "${loadResult.exceptionOrNull()?.message}"
+            "Impossible de charger les kanji : " + "${loadResult.exceptionOrNull()?.message}"
         )
 
         return
