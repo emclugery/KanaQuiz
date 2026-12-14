@@ -31,8 +31,7 @@ fun KanaScreen(
     if (kanas == null) {
 
         Text(
-            "Impossible de charger les $script : " +
-                    "${loadResult.exceptionOrNull()?.message}"
+            "Impossible de charger les $script : " + "${loadResult.exceptionOrNull()?.message}"
         )
 
         return

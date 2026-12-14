@@ -8,7 +8,6 @@ enum class QuestionType {
     CHAR_TO_READING, READING_TO_CHAR
 }
 
-// Entrée générique : remplie depuis Kana ou Kanji
 data class QuizEntry(
     val character: String,
     val romaji: String? = null,
@@ -29,7 +28,7 @@ data class QuizConfig(
     val questionType: QuestionType,
     val withHelp: Boolean,
     val withTts: Boolean,
-    val grade: Int = 1,        // utilisé seulement pour les kanji
+    val grade: Int = 1,        //utilisé seulement pour les kanji
 )
 
 fun questionTypesFor(type: CharacterType): List<QuestionType> = when (type) {

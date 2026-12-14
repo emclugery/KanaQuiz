@@ -39,7 +39,6 @@ fun AppScreen(modifier: Modifier = Modifier) {
     val tts = remember { TtsManager(context) }
     DisposableEffect(tts) { onDispose { tts.shutdown() } }
 
-    // ViewModels partagés entre les écrans
     val quizVm: QuizViewModel = viewModel()
     val homeVm: HomeViewModel = viewModel()
     val battleVm: BattleViewModel = viewModel()
@@ -49,7 +48,7 @@ fun AppScreen(modifier: Modifier = Modifier) {
 
     var dest by rememberSaveable { mutableStateOf(Dest.HOME) }
 
-    // Si le processus a été tué pendant un quiz ou un battle, on revient à l'accueil
+    //Si le processus a été tué pendant un quiz ou un battle, on revient à l'accueil
     LaunchedEffect(dest) {
         if (dest == Dest.QUIZ && quizVm.config == null) dest = Dest.HOME
         if (dest == Dest.BATTLE && battleVm.config == null) dest = Dest.HOME
@@ -62,7 +61,7 @@ fun AppScreen(modifier: Modifier = Modifier) {
         dest = Dest.HOME
     }
 
-    // Chargement des données (affiche l'erreur à l'écran au lieu de planter)
+    //Chargement des données
     val loaded = remember {
         runCatching {
             Triple(
@@ -82,7 +81,6 @@ fun AppScreen(modifier: Modifier = Modifier) {
     val (hiragana, katakana, kanjis) = loaded.getOrThrow()
     val maxGrade = remember { kanjis.maxOfOrNull { it.grade ?: 1 } ?: 1 }
 
-    // Pool de caractères selon la configuration (quiz et battle)
     fun buildPool(cfg: QuizConfig) = when (cfg.characterType) {
         CharacterType.HIRAGANA -> kanaPool(hiragana)
         CharacterType.KATAKANA -> kanaPool(katakana)
@@ -149,7 +147,7 @@ fun AppScreen(modifier: Modifier = Modifier) {
     }
 }
 
-/** Écran d'apprentissage : les trois onglets du TP 1. */
+/**écran d'apprentissage */
 @Composable
 private fun LearnScreen(repository: KanaRepository, tts: TtsManager) {
     var selectedTab by rememberSaveable { mutableIntStateOf(0) }

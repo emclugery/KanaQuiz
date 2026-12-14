@@ -24,7 +24,6 @@ class KanaRepository(context: Context) {
             .bufferedReader()
             .use { it.readText() }
 
-    // Chargement des kanji (inchangé)
     fun loadKanji(): List<Kanji> {
         val entries: Map<String, KanjiDto> = json.decodeFromString(readJson(R.raw.kanji_jouyou))
 
@@ -38,8 +37,6 @@ class KanaRepository(context: Context) {
         }
     }
 
-    // Chargement des hiragana ou katakana
-    // Structure : script -> groupe -> ligne -> liste de {char, romaji}
     fun loadKana(script: String): List<Kana> {
         require(script == "hiragana" || script == "katakana") {
             "Type de kana inconnu : $script"
