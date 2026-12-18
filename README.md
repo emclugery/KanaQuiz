@@ -27,8 +27,6 @@ Identifiant de l'application : `fr.enssat.kanaquiz.agrosboi_eclugery`.
 - [Générer l&#39;APK](#générer-lapk)
 - [Problèmes fréquents](#problèmes-fréquents)
 - [Utilisation de l'IA](#utilisation-de-lia)
-- [Crédits](#crédits)
-- [Auteurs](#auteurs)
 
 ---
 
